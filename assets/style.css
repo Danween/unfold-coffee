@@ -1,0 +1,324 @@
+/* =========================================================
+   Unfold Coffee — Design Tokens (Dark / App-style)
+   ========================================================= */
+:root {
+    --uf-bg: #17161A;
+    --uf-card: #221F1D;
+    --uf-card-hover: #2A2624;
+    --uf-orange: #D9822E;
+    --uf-orange-soft: rgba(217, 130, 46, 0.16);
+    --uf-teal: #2F5D52;
+    --uf-teal-soft: rgba(47, 93, 82, 0.25);
+    --uf-text: #F5F0E8;
+    --uf-text-muted: #9C948A;
+    --uf-border: rgba(245, 240, 232, 0.08);
+
+    --uf-font-display: "Fraunces", Georgia, serif;
+    --uf-font-body: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --uf-sidebar-width: 240px;
+    --uf-radius: 18px;
+    --uf-radius-sm: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--uf-bg);
+    color: var(--uf-text);
+    font-family: var(--uf-font-body);
+}
+
+a { text-decoration: none; }
+
+/* =========================================================
+   App Shell
+   ========================================================= */
+.uf-app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================================================
+   Sidebar (desktop only, >=992px)
+   ========================================================= */
+.uf-sidebar {
+    width: var(--uf-sidebar-width);
+    background: var(--uf-card);
+    border-right: 1px solid var(--uf-border);
+    display: none;
+    flex-direction: column;
+    padding: 26px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-shrink: 0;
+}
+
+@media (min-width: 992px) {
+    .uf-sidebar { display: flex; }
+}
+
+.uf-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 22px 8px;
+    border-bottom: 1px solid var(--uf-border);
+    margin-bottom: 18px;
+}
+
+.uf-brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--uf-orange-soft);
+    color: var(--uf-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.uf-brand-name {
+    font-family: var(--uf-font-display);
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.1;
+    color: var(--uf-text);
+}
+
+.uf-brand-sub {
+    font-size: 0.7rem;
+    color: var(--uf-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.uf-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.uf-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--uf-radius-sm);
+    color: var(--uf-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.uf-nav-link i { font-size: 1.05rem; width: 20px; text-align: center; }
+
+.uf-nav-link:hover {
+    background: var(--uf-card-hover);
+    color: var(--uf-text);
+}
+
+.uf-nav-link.active {
+    background: var(--uf-orange-soft);
+    color: var(--uf-orange);
+    font-weight: 700;
+}
+
+.uf-sidebar-footer {
+    font-size: 0.72rem;
+    color: var(--uf-text-muted);
+    padding-top: 14px;
+    border-top: 1px solid var(--uf-border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* =========================================================
+   Bottom Tab Bar (mobile only, <992px)
+   ========================================================= */
+.uf-bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    background: var(--uf-card);
+    border: 1px solid var(--uf-border);
+    border-radius: 20px;
+    padding: 8px;
+    z-index: 1040;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 992px) {
+    .uf-bottom-nav { display: none; }
+}
+
+.uf-bottom-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    color: var(--uf-text-muted);
+    font-size: 1.15rem;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.uf-bottom-nav-link.active {
+    background: var(--uf-orange);
+    color: var(--uf-bg);
+}
+
+/* =========================================================
+   Main content
+   ========================================================= */
+.uf-main {
+    flex: 1;
+    padding: 24px 16px 96px 16px;
+    min-width: 0;
+}
+
+@media (min-width: 992px) {
+    .uf-main { padding: 32px clamp(18px, 4vw, 44px); }
+}
+
+.uf-page-header { margin-bottom: 20px; }
+
+.uf-page-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--uf-text-muted);
+    font-weight: 700;
+}
+
+.uf-page-title {
+    font-family: var(--uf-font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-top: 4px;
+    color: var(--uf-text);
+}
+
+@media (min-width: 992px) {
+    .uf-page-title { font-size: 1.9rem; }
+}
+
+/* =========================================================
+   Stat Cards — compact, 2-col on mobile
+   ========================================================= */
+.uf-stat-card {
+    background: var(--uf-card);
+    border: 1px solid var(--uf-border);
+    border-radius: var(--uf-radius);
+    padding: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.uf-stat-card:hover {
+    transform: translateY(-2px);
+    background: var(--uf-card-hover);
+}
+
+.uf-stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--uf-orange-soft);
+    color: var(--uf-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+
+.uf-stat-card:nth-child(4n+2) .uf-stat-icon,
+.uf-stat-card.uf-accent-teal .uf-stat-icon {
+    background: var(--uf-teal-soft);
+    color: #6FBBA8;
+}
+
+.uf-stat-label {
+    font-size: 0.72rem;
+    color: var(--uf-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.uf-stat-value {
+    font-family: var(--uf-font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--uf-text);
+    line-height: 1.05;
+}
+
+@media (min-width: 992px) {
+    .uf-stat-value { font-size: 1.9rem; }
+}
+
+/* =========================================================
+   Panels / tables
+   ========================================================= */
+.uf-panel {
+    background: var(--uf-card);
+    border: 1px solid var(--uf-border);
+    border-radius: var(--uf-radius);
+    padding: 18px;
+}
+
+.uf-panel-title {
+    font-family: var(--uf-font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--uf-text);
+}
+
+.uf-panel .table {
+    color: var(--uf-text);
+    margin-bottom: 0;
+}
+
+.uf-panel .table > :not(caption) > * > * {
+    background: transparent;
+    border-bottom-color: var(--uf-border);
+    color: var(--uf-text);
+    font-size: 0.88rem;
+}
+
+.uf-panel .table thead th {
+    color: var(--uf-text-muted);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    border-bottom-color: var(--uf-border);
+}
+
+.uf-empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--uf-text-muted);
+}
+
+.uf-empty-state i {
+    font-size: 1.8rem;
+    color: var(--uf-orange);
+    display: block;
+    margin-bottom: 10px;
+}
