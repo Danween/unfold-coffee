@@ -1,5 +1,6 @@
 <?php
 require 'koneksi.php';
+/** @var mysqli $koneksi */
 
 $page_title = "Dashboard";
 
