@@ -327,7 +327,22 @@ a { text-decoration: none; }
    Buttons
    ========================================================= */
 .uf-btn-primary {
-    background: var(--uf-orange);
+    /* Override variabel Bootstrap biar :hover / :active ikut warna kita,
+       bukan fallback transparan bawaan Bootstrap */
+    --bs-btn-bg: var(--uf-orange);
+    --bs-btn-color: #1A1310;
+    --bs-btn-border-color: var(--uf-orange);
+    --bs-btn-hover-bg: var(--uf-orange);
+    --bs-btn-hover-color: #1A1310;
+    --bs-btn-hover-border-color: var(--uf-orange);
+    --bs-btn-active-bg: var(--uf-orange);
+    --bs-btn-active-color: #1A1310;
+    --bs-btn-active-border-color: var(--uf-orange);
+    --bs-btn-disabled-bg: var(--uf-orange);
+    --bs-btn-disabled-color: #1A1310;
+    --bs-btn-disabled-border-color: var(--uf-orange);
+
+    background-color: var(--uf-orange);
     color: #1A1310;
     border: none;
     font-weight: 700;
@@ -340,13 +355,27 @@ a { text-decoration: none; }
     transition: filter 0.15s ease;
 }
 
-.uf-btn-primary:hover {
+.uf-btn-primary:hover,
+.uf-btn-primary:focus,
+.uf-btn-primary:active {
+    background-color: var(--uf-orange) !important;
+    border-color: var(--uf-orange) !important;
+    color: #1A1310 !important;
     filter: brightness(1.08);
-    color: #1A1310;
 }
 
 .uf-btn-ghost {
-    background: transparent;
+    --bs-btn-bg: transparent;
+    --bs-btn-color: var(--uf-text-muted);
+    --bs-btn-border-color: var(--uf-border);
+    --bs-btn-hover-bg: var(--uf-card-hover);
+    --bs-btn-hover-color: var(--uf-text);
+    --bs-btn-hover-border-color: var(--uf-text-muted);
+    --bs-btn-active-bg: var(--uf-card-hover);
+    --bs-btn-active-color: var(--uf-text);
+    --bs-btn-active-border-color: var(--uf-text-muted);
+
+    background-color: transparent;
     color: var(--uf-text-muted);
     border: 1px solid var(--uf-border);
     font-weight: 600;
@@ -358,9 +387,12 @@ a { text-decoration: none; }
     gap: 8px;
 }
 
-.uf-btn-ghost:hover {
-    color: var(--uf-text);
-    border-color: var(--uf-text-muted);
+.uf-btn-ghost:hover,
+.uf-btn-ghost:focus,
+.uf-btn-ghost:active {
+    background-color: var(--uf-card-hover) !important;
+    color: var(--uf-text) !important;
+    border-color: var(--uf-text-muted) !important;
 }
 
 /* =========================================================

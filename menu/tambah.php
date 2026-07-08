@@ -2,33 +2,15 @@
 require '../koneksi.php';
 /** @var mysqli $koneksi */
 
-$page_title = "Edit Menu";
+$page_title = "Tambah Menu";
 $errors = [];
 
-$id = $_GET['id'] ?? $_POST['id'] ?? null;
-if (!$id || !is_numeric($id)) {
-    header("Location: index.php");
-    exit;
-}
-
-$stmt = mysqli_prepare($koneksi, "SELECT * FROM menu WHERE id_menu = ?");
-mysqli_stmt_bind_param($stmt, "i", $id);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$menu_data = mysqli_fetch_assoc($result);
-mysqli_stmt_close($stmt);
-
-if (!$menu_data) {
-    header("Location: index.php");
-    exit;
-}
-
-$nama_menu = $menu_data['nama_menu'];
-$kategori  = $menu_data['kategori'];
-$deskripsi = $menu_data['deskripsi'];
-$harga     = $menu_data['harga'];
-$stok      = $menu_data['stok'];
-$status    = $menu_data['status'];
+$nama_menu = '';
+$kategori  = 'Coffee';
+$deskripsi = '';
+$harga     = '';
+$stok      = '';
+$status    = 'aktif';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama_menu = trim($_POST['nama_menu'] ?? '');
@@ -49,12 +31,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $stmt = mysqli_prepare($koneksi, "UPDATE menu SET nama_menu = ?, kategori = ?, deskripsi = ?, harga = ?, stok = ?, status = ? WHERE id_menu = ?");
-        mysqli_stmt_bind_param($stmt, "sssdisi", $nama_menu, $kategori, $deskripsi, $harga, $stok, $status, $id);
+        $stmt = mysqli_prepare($koneksi, "INSERT INTO menu (nama_menu, kategori, deskripsi, harga, stok, status) VALUES (?, ?, ?, ?, ?, ?)");
+        mysqli_stmt_bind_param($stmt, "sssdis", $nama_menu, $kategori, $deskripsi, $harga, $stok, $status);
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 
-        header("Location: index.php?status=edit_sukses");
+        header("Location: index.php?status=tambah_sukses");
         exit;
     }
 }
@@ -65,7 +47,7 @@ require '../includes/sidebar.php';
 
 <div class="uf-page-header">
     <div class="uf-page-eyebrow">Menu Kopi</div>
-    <h1 class="uf-page-title">Edit Menu</h1>
+    <h1 class="uf-page-title">Tambah Menu</h1>
 </div>
 
 <?php if (!empty($errors)): ?>
@@ -81,11 +63,9 @@ require '../includes/sidebar.php';
 
 <div class="uf-panel" style="max-width: 560px;">
     <form method="POST" novalidate>
-        <input type="hidden" name="id" value="<?= (int)$id ?>">
-
         <div class="mb-3">
             <label class="uf-label">Nama Menu</label>
-            <input type="text" name="nama_menu" class="uf-input" value="<?= htmlspecialchars($nama_menu) ?>" required>
+            <input type="text" name="nama_menu" class="uf-input" value="<?= htmlspecialchars($nama_menu) ?>" placeholder="Contoh: Cappuccino" required>
         </div>
 
         <div class="row g-3 mb-3">
@@ -109,22 +89,22 @@ require '../includes/sidebar.php';
         <div class="row g-3 mb-3">
             <div class="col-6">
                 <label class="uf-label">Harga (Rp)</label>
-                <input type="number" name="harga" class="uf-input" value="<?= htmlspecialchars($harga) ?>" min="0" step="500" required>
+                <input type="number" name="harga" class="uf-input" value="<?= htmlspecialchars($harga) ?>" min="0" step="500" placeholder="20000" required>
             </div>
             <div class="col-6">
                 <label class="uf-label">Stok</label>
-                <input type="number" name="stok" class="uf-input" value="<?= htmlspecialchars($stok) ?>" min="0" required>
+                <input type="number" name="stok" class="uf-input" value="<?= htmlspecialchars($stok) ?>" min="0" placeholder="50" required>
             </div>
         </div>
 
         <div class="mb-4">
             <label class="uf-label">Deskripsi</label>
-            <textarea name="deskripsi" class="uf-input" rows="3"><?= htmlspecialchars($deskripsi) ?></textarea>
+            <textarea name="deskripsi" class="uf-input" rows="3" placeholder="Deskripsi singkat menu..."><?= htmlspecialchars($deskripsi) ?></textarea>
         </div>
 
         <div class="d-flex gap-2">
             <button type="submit" class="btn uf-btn-primary">
-                <i class="bi bi-check-lg"></i> Simpan Perubahan
+                <i class="bi bi-check-lg"></i> Simpan Menu
             </button>
             <a href="index.php" class="btn uf-btn-ghost">Batal</a>
         </div>

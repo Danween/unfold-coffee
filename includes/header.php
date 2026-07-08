@@ -16,7 +16,7 @@ if (!isset($page_title)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($page_title) ?> — Unfold Coffee</title>
+    <title><?= htmlspecialchars($page_title) ?> - Unfold Coffee</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
