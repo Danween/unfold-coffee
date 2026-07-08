@@ -36,6 +36,7 @@ require '../includes/sidebar.php';
             'tambah_sukses' => ['success', 'Menu baru berhasil ditambahkan.'],
             'edit_sukses'   => ['success', 'Menu berhasil diperbarui.'],
             'hapus_sukses'  => ['success', 'Menu berhasil dihapus.'],
+            'gagal_hapus'   => ['danger', 'Menu tidak bisa dihapus karena sudah pernah dipakai di transaksi. Nonaktifkan saja menunya kalau tidak mau dijual lagi.'],
         ];
         $msg = $uf_messages[$_GET['status']] ?? null;
     ?>
