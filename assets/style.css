@@ -797,3 +797,44 @@ select.uf-input {
 
 .uf-toast-success i { color: #6FBBA8; }
 .uf-toast-danger i { color: #E08B6E; }
+
+/* =========================================================
+   Animasi — fade-in konten saat halaman dibuka
+   ========================================================= */
+@keyframes ufFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.uf-main > * {
+    animation: ufFadeInUp 0.35s ease both;
+}
+
+.uf-main > *:nth-child(1) { animation-delay: 0s; }
+.uf-main > *:nth-child(2) { animation-delay: 0.05s; }
+.uf-main > *:nth-child(3) { animation-delay: 0.1s; }
+.uf-main > *:nth-child(4) { animation-delay: 0.15s; }
+.uf-main > *:nth-child(5) { animation-delay: 0.2s; }
+.uf-main > *:nth-child(n+6) { animation-delay: 0.25s; }
+
+/* Hormati preferensi user yang matiin animasi di OS/browser-nya */
+@media (prefers-reduced-motion: reduce) {
+    .uf-main > * {
+        animation: none;
+    }
+}
+
+/* Transisi halus tambahan buat elemen interaktif */
+.uf-input {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.uf-badge {
+    transition: background 0.15s ease, color 0.15s ease;
+}
