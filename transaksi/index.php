@@ -82,7 +82,7 @@ require '../includes/sidebar.php';
                                 <a href="hapus.php?id=<?= $t['id_transaksi'] ?>"
                                    class="uf-icon-btn uf-icon-btn-danger"
                                    aria-label="Hapus"
-                                   onclick="return confirm('Hapus transaksi \'<?= htmlspecialchars(addslashes($t['kode_transaksi'])) ?>\'? Stok menu akan dikembalikan seperti semula.');">
+                                   onclick="return ufConfirmDelete(this, 'Hapus transaksi \'<?= htmlspecialchars(addslashes($t['kode_transaksi'])) ?>\'? Stok menu akan dikembalikan seperti semula.');">
                                     <i class="bi bi-trash3"></i>
                                 </a>
                             </div>

@@ -86,7 +86,7 @@ require '../includes/sidebar.php';
                     <a href="hapus.php?id=<?= $m['id_menu'] ?>"
                        class="uf-icon-btn uf-icon-btn-danger"
                        aria-label="Hapus"
-                       onclick="return confirm('Hapus menu \'<?= htmlspecialchars(addslashes($m['nama_menu'])) ?>\'? Data yang dihapus tidak bisa dikembalikan.');">
+                       onclick="return ufConfirmDelete(this, 'Hapus menu \'<?= htmlspecialchars(addslashes($m['nama_menu'])) ?>\'? Data yang dihapus tidak bisa dikembalikan.');">
                         <i class="bi bi-trash3"></i>
                     </a>
                 </div>

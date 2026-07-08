@@ -673,3 +673,127 @@ select.uf-input {
 #totalDisplay {
     color: var(--uf-orange);
 }
+
+/* =========================================================
+   Danger button (dipakai di modal konfirmasi hapus)
+   ========================================================= */
+.uf-btn-danger {
+    --bs-btn-bg: #C4432A;
+    --bs-btn-color: #F5F0E8;
+    --bs-btn-border-color: #C4432A;
+    --bs-btn-hover-bg: #D94F32;
+    --bs-btn-hover-color: #F5F0E8;
+    --bs-btn-hover-border-color: #D94F32;
+    --bs-btn-active-bg: #D94F32;
+    --bs-btn-active-color: #F5F0E8;
+    --bs-btn-active-border-color: #D94F32;
+
+    background-color: #C4432A;
+    color: #F5F0E8;
+    border: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 10px 18px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.uf-btn-danger:hover,
+.uf-btn-danger:focus,
+.uf-btn-danger:active {
+    background-color: #D94F32 !important;
+    border-color: #D94F32 !important;
+    color: #F5F0E8 !important;
+}
+
+/* =========================================================
+   Modal konfirmasi hapus
+   ========================================================= */
+.uf-modal .modal-content {
+    background: var(--uf-card);
+    border: 1px solid var(--uf-border);
+    border-radius: var(--uf-radius);
+    color: var(--uf-text);
+}
+
+.uf-modal .modal-body {
+    padding: 32px 24px 12px 24px;
+}
+
+.uf-modal-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(196, 67, 42, 0.15);
+    color: #E08B6E;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px auto;
+}
+
+.uf-modal-title {
+    font-family: var(--uf-font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.uf-modal-text {
+    font-size: 0.88rem;
+    color: var(--uf-text-muted);
+    margin-bottom: 0;
+}
+
+.uf-modal .modal-footer {
+    border-top: 1px solid var(--uf-border);
+    padding: 16px 24px 24px 24px;
+}
+
+/* =========================================================
+   Toast notification
+   ========================================================= */
+.uf-toast-container {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    z-index: 1080;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+}
+
+@media (min-width: 576px) {
+    .uf-toast-container { left: auto; width: 340px; }
+}
+
+.uf-toast {
+    background: var(--uf-card);
+    border: 1px solid var(--uf-border);
+    border-radius: var(--uf-radius-sm);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--uf-text);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    width: 100%;
+}
+
+.uf-toast-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.uf-toast-success i { color: #6FBBA8; }
+.uf-toast-danger i { color: #E08B6E; }

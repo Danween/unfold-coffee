@@ -99,7 +99,7 @@ require '../includes/sidebar.php';
                                 <a href="hapus.php?id=<?= $p['id_pelanggan'] ?>"
                                    class="uf-icon-btn uf-icon-btn-danger"
                                    aria-label="Hapus"
-                                   onclick="return confirm('Hapus pelanggan \'<?= htmlspecialchars(addslashes($p['nama_pelanggan'])) ?>\'? Data yang dihapus tidak bisa dikembalikan.');">
+                                   onclick="return ufConfirmDelete(this, 'Hapus pelanggan \'<?= htmlspecialchars(addslashes($p['nama_pelanggan'])) ?>\'? Data yang dihapus tidak bisa dikembalikan.');">
                                     <i class="bi bi-trash3"></i>
                                 </a>
                             </div>
