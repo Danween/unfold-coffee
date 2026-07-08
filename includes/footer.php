@@ -60,6 +60,11 @@ function ufShowToast(type, text) {
         setTimeout(() => toast.remove(), 300);
     }, 3500);
 }
+
+// Tampilkan toast kalau ada pesan yang "dititip" dari halaman sebelumnya
+if (window.ufPendingToast) {
+    ufShowToast(window.ufPendingToast.type, window.ufPendingToast.text);
+}
 </script>
 </body>
 </html>

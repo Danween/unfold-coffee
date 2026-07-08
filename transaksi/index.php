@@ -36,9 +36,9 @@ require '../includes/sidebar.php';
         $msg = $uf_messages[$_GET['status']] ?? null;
     ?>
     <?php if ($msg): ?>
-        <div class="uf-alert uf-alert-<?= $msg[0] ?> mb-3">
-            <i class="bi bi-check-circle"></i> <?= $msg[1] ?>
-        </div>
+        <script>
+            window.ufPendingToast = { type: <?= json_encode($msg[0]) ?>, text: <?= json_encode($msg[1]) ?> };
+        </script>
     <?php endif; ?>
 <?php endif; ?>
 
