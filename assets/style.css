@@ -591,3 +591,53 @@ select.uf-input {
 .uf-muted {
     color: var(--uf-text-muted);
 }
+
+/* =========================================================
+   Transaksi — item row dinamis
+   ========================================================= */
+.uf-item-row {
+    display: grid;
+    grid-template-columns: 1fr 70px 100px 40px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 575.98px) {
+    .uf-item-row {
+        grid-template-columns: 1fr 60px 34px;
+        grid-template-areas:
+            "menu menu menu"
+            "qty subtotal remove";
+        row-gap: 6px;
+    }
+    .uf-item-row .uf-item-menu { grid-area: menu; }
+    .uf-item-row .uf-item-qty { grid-area: qty; }
+    .uf-item-row .uf-item-subtotal { grid-area: subtotal; }
+    .uf-item-row .uf-item-remove { grid-area: remove; }
+}
+
+.uf-item-subtotal {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--uf-orange);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.uf-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--uf-border);
+    margin-top: 14px;
+    padding-top: 14px;
+    font-family: var(--uf-font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--uf-text);
+}
+
+#totalDisplay {
+    color: var(--uf-orange);
+}
